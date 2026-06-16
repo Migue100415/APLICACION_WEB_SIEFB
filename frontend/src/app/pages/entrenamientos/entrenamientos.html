@@ -1,0 +1,106 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">
+    {{
+      entrenamientoEditandoId
+        ? 'Editar Entrenamiento'
+        : 'Gestión de Entrenamientos'
+    }}
+  </h2>
+
+  <form
+    [formGroup]="entrenamientoForm"
+    (ngSubmit)="guardarEntrenamiento()">
+
+    <div class="row">
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Fecha</label>
+
+        <input
+          type="date"
+          class="form-control"
+          formControlName="fecha">
+      </div>
+
+      <div class="col-md-8 mb-3">
+        <label class="form-label">Observaciones</label>
+
+        <textarea
+          rows="3"
+          class="form-control"
+          formControlName="observaciones">
+        </textarea>
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary me-2">
+      {{
+        entrenamientoEditandoId
+          ? 'Actualizar'
+          : 'Guardar'
+      }}
+    </button>
+
+    <button
+      *ngIf="entrenamientoEditandoId"
+      type="button"
+      class="btn btn-secondary"
+      (click)="cancelarEdicion()">
+
+      Cancelar
+
+    </button>
+
+  </form>
+
+  <hr class="my-4">
+
+  <table class="table table-striped">
+
+    <thead>
+
+      <tr>
+        <th>Fecha</th>
+        <th>Observaciones</th>
+        <th>Acciones</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let entrenamiento of entrenamientos">
+
+        <td>{{ entrenamiento.fecha | date:'dd/MM/yyyy' }}</td>
+
+        <td>{{ entrenamiento.observaciones }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editarEntrenamiento(entrenamiento)">
+
+            Editar
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminarEntrenamiento(entrenamiento._id!)">
+
+            Eliminar
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

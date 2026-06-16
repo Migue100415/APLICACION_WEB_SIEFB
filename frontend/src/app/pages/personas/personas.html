@@ -1,0 +1,175 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">
+    {{ personaEditandoId ? 'Editar Persona' : 'Gestión de Personas' }}
+  </h2>
+
+  <form [formGroup]="personaForm" (ngSubmit)="guardarPersona()">
+
+    <div class="row">
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Documento</label>
+        <input class="form-control" formControlName="documento">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" formControlName="nombre">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Dirección</label>
+        <input class="form-control" formControlName="direccion">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Teléfono</label>
+        <input class="form-control" formControlName="telefono">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Fecha de nacimiento</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="fecha_nacimiento">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Tipo</label>
+
+        <select class="form-select" formControlName="tipo">
+
+          <option value="JUGADOR">Jugador</option>
+
+          <option value="ADMINISTRADOR">
+            Administrador
+          </option>
+
+          <option value="PROFESIONAL_DEPORTIVO">
+            Profesional Deportivo
+          </option>
+
+        </select>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Acudiente</label>
+
+        <input
+          class="form-control"
+          formControlName="nombre_acudiente">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">EPS</label>
+
+        <input
+          class="form-control"
+          formControlName="eps">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Día de inscripción</label>
+
+        <input
+          type="date"
+          class="form-control"
+          formControlName="dia_inscripcion">
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary me-2">
+      {{ personaEditandoId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button
+      *ngIf="personaEditandoId"
+      type="button"
+      class="btn btn-secondary"
+      (click)="cancelarEdicion()">
+
+      Cancelar
+
+    </button>
+
+  </form>
+
+  <hr class="my-4">
+
+  <div class="row mb-3">
+
+    <div class="col-md-4">
+
+      <label class="form-label">Filtrar por tipo</label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="filtroTipo"
+        (change)="aplicarFiltro()"
+        [ngModelOptions]="{ standalone: true }">
+
+        <option value="TODOS">Todos</option>
+        <option value="JUGADOR">Jugadores</option>
+        <option value="ADMINISTRADOR">Administradores</option>
+
+        <option value="PROFESIONAL_DEPORTIVO">
+          Profesionales deportivos
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <table class="table table-striped">
+
+    <thead>
+
+      <tr>
+        <th>Documento</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Acciones</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let persona of personasFiltradas">
+
+        <td>{{ persona.documento }}</td>
+        <td>{{ persona.nombre }}</td>
+        <td>{{ persona.tipo }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editarPersona(persona)">
+
+            Editar
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminarPersona(persona._id!)">
+
+            Eliminar
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

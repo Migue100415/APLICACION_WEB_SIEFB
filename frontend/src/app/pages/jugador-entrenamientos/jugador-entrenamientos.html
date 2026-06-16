@@ -1,0 +1,158 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">
+    {{
+      registroEditandoId
+        ? 'Editar Registro Jugador - Entrenamiento'
+        : 'Gestión Jugador - Entrenamiento'
+    }}
+  </h2>
+
+  <form [formGroup]="registroForm" (ngSubmit)="guardarRegistro()">
+
+    <div class="row">
+
+      <div class="col-md-5 mb-3">
+
+        <label class="form-label">Jugador</label>
+
+        <select
+          class="form-select"
+          formControlName="jugador_id">
+
+          <option value="">Seleccione un jugador</option>
+
+          <option
+            *ngFor="let jugador of jugadores"
+            [value]="jugador._id">
+
+            {{ jugador.nombre }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-5 mb-3">
+
+        <label class="form-label">Entrenamiento</label>
+
+        <select
+          class="form-select"
+          formControlName="entrenamiento_id">
+
+          <option value="">Seleccione un entrenamiento</option>
+
+          <option
+            *ngFor="let entrenamiento of entrenamientos"
+            [value]="entrenamiento._id">
+
+            {{ entrenamiento.fecha | date:'dd/MM/yyyy' }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-2 mb-3">
+
+        <label class="form-label">Asistencia</label>
+
+        <select
+          class="form-select"
+          formControlName="asistencia">
+
+          <option [ngValue]="true">Asistió</option>
+
+          <option [ngValue]="false">No asistió</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary me-2">
+      {{ registroEditandoId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button
+      *ngIf="registroEditandoId"
+      type="button"
+      class="btn btn-secondary"
+      (click)="cancelarEdicion()">
+
+      Cancelar
+
+    </button>
+
+  </form>
+
+  <hr class="my-4">
+
+  <table class="table table-striped">
+
+    <thead>
+
+      <tr>
+        <th>Jugador</th>
+        <th>Entrenamiento</th>
+        <th>Asistencia</th>
+        <th>Acciones</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let registro of registros">
+
+        <td>
+          {{
+            typeof registro.jugador_id === 'string'
+              ? '-'
+              : registro.jugador_id.nombre
+          }}
+        </td>
+
+        <td>
+          {{
+            typeof registro.entrenamiento_id === 'string'
+              ? '-'
+              : (registro.entrenamiento_id.fecha | date:'dd/MM/yyyy')
+          }}
+        </td>
+
+        <td>
+          {{ registro.asistencia ? 'Sí' : 'No' }}
+        </td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editarRegistro(registro)">
+
+            Editar
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminarRegistro(registro._id!)">
+
+            Eliminar
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
